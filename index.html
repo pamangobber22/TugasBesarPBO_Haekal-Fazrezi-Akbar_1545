@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#6554ed">
+  <meta name="description" content="Lembar adalah ruang dokumen pribadi untuk menulis, mengelompokkan, dan mencari berkas kuliah di browser.">
+  <title>Lembar · Dokumen saya</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='4' y='3' width='32' height='34' rx='9' fill='%236252ec'/%3E%3Cpath stroke='white' stroke-width='3.5' stroke-linecap='round' d='M13 14h14M13 21h14M13 28h7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <div id="shade" hidden></div>
+    <!-- Menu halaman dan daftar folder -->
+    <aside id="sidebar" aria-label="Navigasi utama">
+      <div class="brand-row">
+        <button class="brand" data-action="home" aria-label="Lembar, beranda">
+          <svg viewBox="0 0 42 42" width="39" height="39" aria-hidden="true">
+            <defs><linearGradient id="ink" x2=".85" y2="1"><stop stop-color="#8773ff"/><stop offset="1" stop-color="#5039e6"/></linearGradient></defs>
+            <rect x="3" y="7" width="26" height="32" rx="6.5" fill="#afa6ff" transform="rotate(-11 16 23)"/>
+            <path fill="url(#ink)" d="M16 2h12l11 11v19q0 6-6 6H16q-6 0-6-6V8q0-6 6-6Z"/>
+            <path d="M28 2v7q0 4 4 4h7" fill="#c4beff"/>
+            <path d="M18 19h13m-13 6h9" stroke="white" stroke-width="3.1" stroke-linecap="round"/>
+          </svg>
+          Lembar
+        </button>
+        <button class="icon-btn mobile" data-action="close-sidebar" aria-label="Tutup navigasi" data-icon="x"></button>
+      </div>
+      <nav id="nav" aria-label="Dokumen">
+        <button data-view="home" class="selected"><i data-icon="grid"></i>Dokumen saya</button>
+        <button data-view="recent"><i data-icon="clock"></i>Terbaru</button>
+        <button data-view="star"><i data-icon="star"></i>Favorit</button>
+        <button data-view="trash"><i data-icon="trash"></i>Sampah</button>
+      </nav>
+      <div class="folder-label">
+        <h2>Folder saya</h2>
+        <button class="icon-btn" title="Buat folder" aria-label="Buat folder" data-action="new-folder" data-icon="plus"></button>
+      </div>
+      <div id="folders" role="navigation" aria-label="Folder saya"></div>
+      <div class="sidebar-end">
+        <div id="flight" aria-hidden="true"></div>
+        <button class="storage" data-action="storage" title="Detail penyimpanan">
+          <span><i data-icon="drive"></i>Penyimpanan lokal<i data-icon="info"></i></span>
+          <small id="storage-summary"></small>
+        </button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <!-- Pencarian, panduan, dan profil -->
+      <header>
+        <button class="icon-btn mobile" data-action="open-sidebar" data-icon="menu" aria-label="Buka navigasi"></button>
+        <label class="searchbox">
+          <i data-icon="search"></i>
+          <input type="search" autocomplete="off" spellcheck="false" id="search" placeholder="Cari dokumen atau folder..." aria-label="Cari dokumen atau folder">
+          <kbd>Ctrl K</kbd>
+          <button hidden type="button" class="icon-btn" data-action="clear" data-icon="x" aria-label="Bersihkan pencarian"></button>
+        </label>
+        <div class="tools">
+          <button class="icon-btn" data-action="theme" data-icon="moon" title="Mode gelap" aria-label="Mode gelap"></button>
+          <button class="icon-btn" data-action="help" data-icon="help" title="Panduan" aria-label="Panduan"></button>
+          <span class="divider"></span>
+          <button id="profile" data-action="profile" aria-label="Pengaturan profil">
+            <span class="avatar" aria-hidden="true"></span><strong id="display-name"></strong><i data-icon="down"></i>
+          </button>
+        </div>
+      </header>
+      <!-- Ruang kerja dokumen -->
+      <main>
+        <div id="notice" role="status" hidden></div>
+        <div class="page-heading">
+          <div class="page-name"><h1 id="title">Dokumen saya</h1><button hidden id="folder-menu" class="icon-btn" data-action="folder-menu" title="Kelola folder" aria-label="Kelola folder" data-icon="more"></button></div>
+          <div class="actions">
+            <button class="btn" data-action="upload"><i data-icon="upload"></i>Unggah</button>
+            <button class="btn primary" data-action="new"><i data-icon="plus"></i>Buat dokumen</button>
+            <button class="btn danger" data-action="empty-trash" hidden><i data-icon="trash"></i>Kosongkan sampah</button>
+          </div>
+        </div>
+        <!-- Kartu dokumen terakhir dibuka -->
+        <section id="recent" hidden aria-labelledby="recent-title">
+          <div class="section-heading">
+            <h2 id="recent-title">Terakhir dibuka</h2>
+            <div class="slider-nav">
+              <button class="icon-btn" aria-label="Dokumen sebelumnya" data-action="prev" data-icon="left"></button>
+              <button class="icon-btn" aria-label="Dokumen berikutnya" data-action="next" data-icon="right"></button>
+            </div>
+          </div>
+          <div class="carousel" id="cards"></div>
+        </section>
+        <div id="search-folders" hidden></div>
+        <!-- Daftar utama dan penyaring dokumen -->
+        <section id="library" aria-labelledby="list-title">
+          <div class="section-heading">
+            <h2 id="list-title">Semua dokumen</h2>
+            <div class="list-tools">
+              <button class="btn compact" data-action="filter" aria-expanded="false"><i data-icon="filter"></i><span id="filter-label">Filter</span><i data-icon="down"></i></button>
+              <div class="segmented" role="group" aria-label="Tampilan">
+                <button class="icon-btn" data-action="list" aria-label="Tampilan daftar" data-icon="list" title="Daftar"></button>
+                <button class="icon-btn" data-action="grid" aria-label="Tampilan kartu" data-icon="tiles" title="Kartu"></button>
+              </div>
+            </div>
+          </div>
+          <div id="results"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Pemilih berkas dan dialog tindakan -->
+  <input id="file-picker" type="file" multiple hidden>
+  <div hidden id="popover"></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <div id="print-area"></div>
+  <script src="script.js"></script>
+</body>
+</html>
